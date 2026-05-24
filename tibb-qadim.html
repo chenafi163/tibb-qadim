@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0f00">
+<meta name="description" content="مكتبة الطب التراثي — Ancient Medicine Library">
+<title>الطب التراثي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=IM+Fell+English&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0a04;
+  --bg2: #1a1208;
+  --bg3: #241a0c;
+  --gold: #c8922a;
+  --gold2: #e8b84b;
+  --gold3: #f5d680;
+  --parchment: #f2e8cc;
+  --parchment2: #e8d9ad;
+  --text: #f0e4c4;
+  --text2: #b8a070;
+  --text3: #7a6040;
+  --red: #8b2020;
+  --teal: #1a5550;
+  --teal2: #2a7a72;
+  --border: rgba(200,146,42,0.25);
+  --border2: rgba(200,146,42,0.5);
+  --radius: 10px;
+  --sidebar-w: 240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Amiri',serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+
+/* ORNAMENT */
+.orn{color:var(--gold);opacity:0.6;font-size:12px;letter-spacing:3px}
+
+/* TOPBAR */
+.topbar{
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border-bottom:0.5px solid var(--border2);
+  background:var(--bg2);flex-shrink:0;gap:12px;
+}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.topbar-logo-icon{font-size:22px}
+.topbar-logo-text{font-family:'Cinzel',serif;font-size:14px;color:var(--gold2);letter-spacing:1px}
+.topbar-logo-sub{font-size:10px;color:var(--text3);margin-top:1px}
+
+.lang-switcher{display:flex;gap:4px;align-items:center}
+.lang-btn{
+  padding:5px 10px;font-size:11px;font-family:'Cinzel',serif;letter-spacing:1px;
+  border:0.5px solid var(--border);background:transparent;color:var(--text3);
+  border-radius:20px;cursor:pointer;transition:all 0.2s;
+}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-btn.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:600}
+
+.topbar-search{flex:1;max-width:360px;position:relative}
+.topbar-search input{
+  width:100%;padding:7px 14px 7px 36px;
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:20px;color:var(--text);font-family:'Amiri',serif;font-size:13px;
+  outline:none;transition:border 0.2s;
+}
+.topbar-search input:focus{border-color:var(--gold2)}
+.topbar-search input::placeholder{color:var(--text3)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+[dir=rtl] .topbar-search input{padding:7px 36px 7px 14px}
+[dir=rtl] .search-icon{left:auto;right:12px}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:var(--bg2);border-inline-end:0.5px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.sidebar-section{padding:6px 10px 2px;font-size:9px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-top:10px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 14px;
+  font-family:'Amiri',serif;font-size:13px;color:var(--text2);
+  cursor:pointer;transition:all 0.15s;border-inline-start:2px solid transparent;
+}
+.nav-item:hover{background:var(--bg3);color:var(--gold2)}
+.nav-item.active{background:var(--bg3);color:var(--gold2);border-inline-start-color:var(--gold)}
+.nav-item .ni{font-size:15px;width:16px;text-align:center}
+.sidebar-divider{height:0.5px;background:var(--border);margin:8px 14px}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+
+/* PAGE */
+.page{display:none;padding:20px;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* FEATURED */
+.featured-banner{
+  background:var(--bg3);border:0.5px solid var(--border2);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:20px;
+  display:flex;gap:16px;align-items:center;cursor:pointer;
+  position:relative;overflow:hidden;transition:border-color 0.2s;
+}
+.featured-banner:hover{border-color:var(--gold)}
+.featured-banner::before{
+  content:'';position:absolute;top:0;right:0;bottom:0;
+  width:3px;background:var(--gold);border-radius:0 var(--radius) var(--radius) 0;
+}
+[dir=ltr] .featured-banner::before{left:0;right:auto;border-radius:var(--radius) 0 0 var(--radius)}
+.feat-icon-wrap{
+  width:60px;height:60px;background:rgba(200,146,42,0.12);border:0.5px solid var(--border2);
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  font-size:28px;flex-shrink:0;
+}
+.feat-badge{font-size:9px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+.feat-title{font-family:'Amiri',serif;font-size:17px;font-weight:700;color:var(--gold3);margin-bottom:4px}
+.feat-desc{font-size:12px;color:var(--text2);line-height:1.7}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.stat-card{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:14px;text-align:center;
+}
+.stat-num{font-family:'Cinzel',serif;font-size:24px;color:var(--gold2);font-weight:600}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* SECTION HEADER */
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec-title{font-family:'Amiri',serif;font-size:16px;font-weight:700;color:var(--gold2)}
+.sec-line{flex:1;height:0.5px;background:var(--border)}
+.sec-sub{font-size:11px;color:var(--text3);margin-bottom:14px}
+
+/* BOOKS GRID */
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.book-card{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:14px;cursor:pointer;
+  transition:all 0.2s;
+}
+.book-card:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.book-cover{
+  width:100%;height:90px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin-bottom:10px;border:0.5px solid var(--border);
+}
+.bc-gold{background:rgba(200,146,42,0.12)}
+.bc-teal{background:rgba(26,85,80,0.3)}
+.bc-red{background:rgba(139,32,32,0.2)}
+.bc-purple{background:rgba(80,40,120,0.25)}
+.book-title{font-family:'Amiri',serif;font-size:13px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:3px}
+.book-author{font-size:11px;color:var(--text3);margin-bottom:6px}
+.book-tag{
+  display:inline-block;font-size:10px;padding:2px 8px;
+  border-radius:20px;border:0.5px solid var(--border2);color:var(--gold2);
+}
+
+/* HERBS PAGE */
+.herbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.herb-card{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:14px;cursor:pointer;transition:all 0.2s;
+}
+.herb-card:hover{border-color:var(--teal2);transform:translateY(-2px)}
+.herb-emoji{font-size:32px;margin-bottom:8px}
+.herb-name{font-family:'Amiri',serif;font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:3px}
+.herb-latin{font-size:10px;color:var(--text3);font-style:italic;margin-bottom:6px}
+.herb-desc{font-size:11px;color:var(--text2);line-height:1.6}
+.herb-prop{display:inline-block;margin-top:6px;font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(26,85,80,0.3);border:0.5px solid var(--teal2);color:#5dcaa5}
+
+/* PHYSICIANS PAGE */
+.phys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.phys-card{
+  background:var(--bg3);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:16px;cursor:pointer;transition:all 0.2s;
+}
+.phys-card:hover{border-color:var(--gold2)}
+.phys-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(200,146,42,0.15);border:0.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:10px;
+}
+.phys-name{font-family:'Amiri',serif;font-size:15px;font-weight:700;color:var(--gold2);margin-bottom:2px}
+.phys-era{font-size:10px;color:var(--text3);margin-bottom:6px}
+.phys-desc{font-size:11px;color:var(--text2);line-height:1.6}
+.phys-tag{display:inline-block;margin-top:7px;font-size:10px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--border2);color:var(--gold)}
+
+/* ABOUT PAGE */
+.about-wrap{max-width:620px}
+.about-title{font-family:'Cinzel',serif;font-size:22px;color:var(--gold2);margin-bottom:8px}
+.about-text{font-family:'Amiri',serif;font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:16px}
+.about-box{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.about-box-title{font-family:'Amiri',serif;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.about-list{list-style:none}
+.about-list li{font-size:13px;color:var(--text2);padding:4px 0;border-bottom:0.5px solid var(--border);display:flex;gap:8px;align-items:center}
+.about-list li:last-child{border:none}
+.about-list li::before{content:'◆';color:var(--gold);font-size:8px;flex-shrink:0}
+
+/* MOBILE */
+.menu-btn{display:none;background:none;border:none;color:var(--gold);font-size:20px;cursor:pointer;padding:4px 8px}
+@media(max-width:700px){
+  :root{--sidebar-w:240px}
+  .sidebar{position:fixed;top:56px;bottom:0;inset-inline-start:-var(--sidebar-w);z-index:100;transform:translateX(-100%);transition:transform 0.3s}
+  [dir=ltr] .sidebar{transform:translateX(-100%)}
+  [dir=rtl] .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:block}
+  .topbar-logo-sub{display:none}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .books-grid{grid-template-columns:repeat(2,1fr)}
+  .herbs-grid{grid-template-columns:repeat(2,1fr)}
+  .phys-grid{grid-template-columns:1fr 1fr}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="menu">☰</button>
+    <div class="topbar-logo">
+      <div class="topbar-logo-icon">⚕️</div>
+      <div>
+        <div class="topbar-logo-text" id="logo-text">الطب التراثي</div>
+        <div class="topbar-logo-sub" id="logo-sub">مكتبة الطب القديم</div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="ابحث..." oninput="doSearch(this.value)">
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('ar')" id="btn-ar">AR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:8px 10px 4px">
+      <div class="orn" style="text-align:center;font-size:10px">✦ ✦ ✦</div>
+    </div>
+    <div class="sidebar-section" id="nav-s1">الرئيسي</div>
+    <div class="nav-item active" onclick="showPage('home',this)" id="nav-home"><span class="ni">🏠</span><span id="n-home">الرئيسية</span></div>
+    <div class="nav-item" onclick="showPage('books',this)" id="nav-books"><span class="ni">📚</span><span id="n-books">المكتبة</span></div>
+    <div class="nav-item" onclick="showPage('herbs',this)" id="nav-herbs"><span class="ni">🌿</span><span id="n-herbs">الأعشاب</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section" id="nav-s2">الأطباء</div>
+    <div class="nav-item" onclick="showPage('physicians',this)"><span class="ni">🧑‍⚕️</span><span id="n-phys">الأطباء التراثيون</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section" id="nav-s3">أخرى</div>
+    <div class="nav-item" onclick="showPage('about',this)"><span class="ni">📜</span><span id="n-about">عن المكتبة</span></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="featured-banner">
+        <div class="feat-icon-wrap">📖</div>
+        <div>
+          <div class="feat-badge" id="feat-badge">كتاب اليوم</div>
+          <div class="feat-title" id="feat-title">القانون في الطب — ابن سينا</div>
+          <div class="feat-desc" id="feat-desc">الموسوعة الطبية الكبرى في 5 مجلدات. مرجع أساسي لأكثر من 600 سنة في أوروبا والعالم الإسلامي. يغطي الفلسفة الطبية، الأمراض، الأدوية، والجراحة.</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">48</div><div class="stat-lbl" id="s1">كتاب طبي</div></div>
+        <div class="stat-card"><div class="stat-num">12</div><div class="stat-lbl" id="s2">طبيب تراثي</div></div>
+        <div class="stat-card"><div class="stat-num">300+</div><div class="stat-lbl" id="s3">وصفة ودواء</div></div>
+      </div>
+      <div class="sec-header"><div class="sec-title" id="h-featured">أبرز الكتب</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="h-featured-sub">أهم المراجع في تاريخ الطب القديم</div>
+      <div class="books-grid" id="home-books-grid"></div>
+    </div>
+
+    <!-- BOOKS -->
+    <div class="page" id="page-books">
+      <div class="sec-header"><div class="sec-title" id="b-islamic-title">الطب الإسلامي</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="b-islamic-sub">كتب الطب في الحضارة الإسلامية</div>
+      <div class="books-grid" id="books-islamic"></div>
+      <div class="sec-header"><div class="sec-title" id="b-greek-title">الطب اليوناني</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="b-greek-sub">الإرث الطبي اليوناني والروماني</div>
+      <div class="books-grid" id="books-greek"></div>
+      <div class="sec-header"><div class="sec-title" id="b-egypt-title">الطب الفرعوني</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="b-egypt-sub">برديات مصر القديمة</div>
+      <div class="books-grid" id="books-egypt"></div>
+    </div>
+
+    <!-- HERBS -->
+    <div class="page" id="page-herbs">
+      <div class="sec-header"><div class="sec-title" id="h-herbs">الأعشاب الطبية</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="h-herbs-sub">نباتات استخدمها الأطباء القدامى</div>
+      <div class="herbs-grid" id="herbs-grid"></div>
+    </div>
+
+    <!-- PHYSICIANS -->
+    <div class="page" id="page-physicians">
+      <div class="sec-header"><div class="sec-title" id="h-phys">الأطباء التراثيون</div><div class="sec-line"></div></div>
+      <div class="sec-sub" id="h-phys-sub">عظماء الطب عبر التاريخ</div>
+      <div class="phys-grid" id="phys-grid"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page" id="page-about">
+      <div class="about-wrap">
+        <div class="about-title" id="about-title">عن المكتبة</div>
+        <div class="about-text" id="about-text">مكتبة الطب التراثي هي مشروع لحفظ ونشر التراث الطبي الإنساني عبر الحضارات — من الطب الإسلامي إلى اليوناني والفرعوني. هدفنا جعل هذه المعرفة النفيسة متاحة للجميع.</div>
+        <div class="about-box">
+          <div class="about-box-title" id="about-covers">ما تغطيه المكتبة</div>
+          <ul class="about-list" id="about-list"></ul>
+        </div>
+        <div class="about-box">
+          <div class="about-box-title" id="about-langs-title">اللغات المتاحة</div>
+          <ul class="about-list">
+            <li>العربية — اللغة الأصلية للتراث الإسلامي</li>
+            <li>English — For global accessibility</li>
+            <li>Français — Pour les lecteurs francophones</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH RESULTS -->
+    <div class="page" id="page-search">
+      <div class="sec-header"><div class="sec-title" id="search-title">نتائج البحث</div><div class="sec-line"></div></div>
+      <div class="books-grid" id="search-results-grid"></div>
+      <div id="search-empty" style="display:none;text-align:center;padding:40px;color:var(--text3);font-size:14px"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const DATA = {
+  books: {
+    islamic: [
+      {emoji:'📖',cover:'bc-gold',title:{ar:'القانون في الطب',en:'Canon of Medicine',fr:'Canon de la médecine'},author:{ar:'ابن سينا • ق11',en:'Avicenna • 11th c.',fr:'Avicenne • XIe s.'},tag:{ar:'طب إسلامي',en:'Islamic Medicine',fr:'Médecine islamique'}},
+      {emoji:'📚',cover:'bc-teal',title:{ar:'الحاوي في الطب',en:'Comprehensive Book',fr:'Al-Hawi'},author:{ar:'الرازي • ق10',en:'Al-Razi • 10th c.',fr:'Al-Razi • Xe s.'},tag:{ar:'طب إسلامي',en:'Islamic Medicine',fr:'Médecine islamique'}},
+      {emoji:'🌿',cover:'bc-teal',title:{ar:'الجامع لمفردات الأدوية',en:'Compendium of Simple Drugs',fr:'Traité des simples'},author:{ar:'ابن البيطار • ق13',en:'Ibn al-Baytar • 13th c.',fr:'Ibn al-Baytar • XIIIe s.'},tag:{ar:'أعشاب',en:'Herbalism',fr:'Plantes'}},
+      {emoji:'⚕️',cover:'bc-red',title:{ar:'التصريف لمن عجز عن التأليف',en:'Al-Tasrif (Surgery)',fr:'Al-Tasrif (Chirurgie)'},author:{ar:'الزهراوي • ق10',en:'Al-Zahrawi • 10th c.',fr:'Al-Zahrawi • Xe s.'},tag:{ar:'جراحة',en:'Surgery',fr:'Chirurgie'}},
+      {emoji:'💊',cover:'bc-purple',title:{ar:'الأدوية المفردة',en:'Simple Medicines',fr:'Médicaments simples'},author:{ar:'ابن النفيس • ق13',en:'Ibn al-Nafis • 13th c.',fr:'Ibn al-Nafis • XIIIe s.'},tag:{ar:'أدوية',en:'Medicine',fr:'Médicaments'}},
+      {emoji:'🧠',cover:'bc-gold',title:{ar:'مقالة في الروح',en:'Treatise on the Soul',fr:'Traité de l\'âme'},author:{ar:'الكندي • ق9',en:'Al-Kindi • 9th c.',fr:'Al-Kindi • IXe s.'},tag:{ar:'فلسفة طبية',en:'Medical Philosophy',fr:'Philosophie médicale'}},
+    ],
+    greek: [
+      {emoji:'🏛️',cover:'bc-gold',title:{ar:'فصول أبقراط',en:'Aphorisms of Hippocrates',fr:'Aphorismes d\'Hippocrate'},author:{ar:'أبقراط • ق5 ق.م',en:'Hippocrates • 5th c. BC',fr:'Hippocrate • Ve s. av. J.-C.'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+      {emoji:'🔬',cover:'bc-purple',title:{ar:'في أصناف الحميات',en:'On Types of Fevers',fr:'Sur les types de fièvres'},author:{ar:'جالينوس • ق2',en:'Galen • 2nd c.',fr:'Galien • IIe s.'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+      {emoji:'📜',cover:'bc-gold',title:{ar:'في المزاج',en:'On Temperament',fr:'Du tempérament'},author:{ar:'جالينوس • ق2',en:'Galen • 2nd c.',fr:'Galien • IIe s.'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+      {emoji:'🌊',cover:'bc-teal',title:{ar:'في الهواء والماء والبلدان',en:'On Airs, Waters, Places',fr:'Des airs, des eaux et des lieux'},author:{ar:'أبقراط • ق5 ق.م',en:'Hippocrates • 5th c. BC',fr:'Hippocrate • Ve s. av. J.-C.'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+    ],
+    egypt: [
+      {emoji:'𓂀',cover:'bc-gold',title:{ar:'بردية إيبرس',en:'Ebers Papyrus',fr:'Papyrus Ebers'},author:{ar:'~1550 ق.م',en:'~1550 BC',fr:'~1550 av. J.-C.'},tag:{ar:'فرعوني',en:'Egyptian',fr:'Égyptien'}},
+      {emoji:'𓆑',cover:'bc-red',title:{ar:'بردية إدوين سميث',en:'Edwin Smith Papyrus',fr:'Papyrus Edwin Smith'},author:{ar:'~1600 ق.م',en:'~1600 BC',fr:'~1600 av. J.-C.'},tag:{ar:'جراحة قديمة',en:'Ancient Surgery',fr:'Chirurgie ancienne'}},
+      {emoji:'𓋴',cover:'bc-purple',title:{ar:'بردية هيرست',en:'Hearst Papyrus',fr:'Papyrus Hearst'},author:{ar:'~1550 ق.م',en:'~1550 BC',fr:'~1550 av. J.-C.'},tag:{ar:'فرعوني',en:'Egyptian',fr:'Égyptien'}},
+    ]
+  },
+  herbs: [
+    {emoji:'🌿',name:{ar:'الثوم',en:'Garlic',fr:'Ail'},latin:'Allium sativum',desc:{ar:'استُخدم لعلاج الالتهابات وتقوية القلب منذ آلاف السنين',en:'Used for infections and heart strengthening for thousands of years',fr:'Utilisé contre les infections et pour renforcer le cœur depuis des millénaires'},prop:{ar:'مضاد للبكتيريا',en:'Antibacterial',fr:'Antibactérien'}},
+    {emoji:'🍯',name:{ar:'العسل',en:'Honey',fr:'Miel'},latin:'Mel purum',desc:{ar:'مضاد للبكتيريا طبيعي، استُخدم لتضميد الجروح وعلاج السعال',en:'Natural antibacterial, used for wound dressing and cough treatment',fr:'Antibactérien naturel, utilisé pour les plaies et la toux'},prop:{ar:'مضاد للجراثيم',en:'Antimicrobial',fr:'Antimicrobien'}},
+    {emoji:'🫚',name:{ar:'الزيتون',en:'Olive',fr:'Olive'},latin:'Olea europaea',desc:{ar:'زيت الزيتون كان أساس كثير من الوصفات اليونانية والإسلامية',en:'Olive oil was the base of many Greek and Islamic medical recipes',fr:'L\'huile d\'olive était la base de nombreuses recettes grecques et islamiques'},prop:{ar:'مرطب ومغذي',en:'Moisturizing',fr:'Hydratant'}},
+    {emoji:'🌹',name:{ar:'الورد',en:'Rose',fr:'Rose'},latin:'Rosa damascena',desc:{ar:'استُخدم لتهدئة الالتهابات وتقوية القلب في الطب الإسلامي',en:'Used to soothe inflammation and strengthen the heart in Islamic medicine',fr:'Utilisé pour calmer les inflammations et renforcer le cœur'},prop:{ar:'مهدئ ومقوي',en:'Soothing',fr:'Calmant'}},
+    {emoji:'🌾',name:{ar:'الشعير',en:'Barley',fr:'Orge'},latin:'Hordeum vulgare',desc:{ar:'قاعدة العلاج الغذائي عند أبقراط، يستخدم لتهدئة الأمعاء',en:'Foundation of Hippocratic dietary therapy, used to soothe the gut',fr:'Base de la thérapie alimentaire d\'Hippocrate'},prop:{ar:'غذاء علاجي',en:'Therapeutic food',fr:'Aliment thérapeutique'}},
+    {emoji:'🫖',name:{ar:'البابونج',en:'Chamomile',fr:'Camomille'},latin:'Matricaria chamomilla',desc:{ar:'استُخدم لتهدئة الآلام والتشنجات ومشاكل الجهاز الهضمي',en:'Used to soothe pain, cramps and digestive problems',fr:'Utilisé pour calmer la douleur, les crampes et les problèmes digestifs'},prop:{ar:'مسكن ومهدئ',en:'Analgesic',fr:'Analgésique'}},
+    {emoji:'🌰',name:{ar:'الحبة السوداء',en:'Black Seed',fr:'Nigelle'},latin:'Nigella sativa',desc:{ar:'ذكرها ابن سينا كدواء لكل داء. مضاد للالتهابات ومقوي للمناعة',en:'Mentioned by Avicenna as a remedy for all ailments. Anti-inflammatory',fr:'Mentionnée par Avicenne comme remède contre tous les maux'},prop:{ar:'مقوي للمناعة',en:'Immunostimulant',fr:'Immunostimulant'}},
+    {emoji:'🫙',name:{ar:'الزعفران',en:'Saffron',fr:'Safran'},latin:'Crocus sativus',desc:{ar:'استُخدم في الطب الإسلامي لتقوية القلب وعلاج الاكتئاب',en:'Used in Islamic medicine to strengthen the heart and treat depression',fr:'Utilisé en médecine islamique pour le cœur et la dépression'},prop:{ar:'مضاد للاكتئاب',en:'Antidepressant',fr:'Antidépresseur'}},
+  ],
+  physicians: [
+    {emoji:'🧑‍⚕️',name:{ar:'ابن سينا',en:'Avicenna (Ibn Sina)',fr:'Avicenne (Ibn Sina)'},era:{ar:'980 — 1037 م',en:'980 — 1037 AD',fr:'980 — 1037 ap. J.-C.'},desc:{ar:'فيلسوف وطبيب، ألّف القانون في الطب الذي ظل مرجعاً لستة قرون',en:'Philosopher and physician, author of the Canon of Medicine, a reference for six centuries',fr:'Philosophe et médecin, auteur du Canon de la médecine, référence pendant six siècles'},tag:{ar:'إسلامي',en:'Islamic',fr:'Islamique'}},
+    {emoji:'🧑‍⚕️',name:{ar:'الرازي',en:'Al-Razi (Rhazes)',fr:'Al-Razi (Rhazès)'},era:{ar:'854 — 925 م',en:'854 — 925 AD',fr:'854 — 925 ap. J.-C.'},desc:{ar:'أول من فرّق بين الجدري والحصبة. ألّف الحاوي أكبر موسوعة طبية إسلامية',en:'First to differentiate smallpox from measles. Authored the largest Islamic medical encyclopedia',fr:'Premier à distinguer la variole de la rougeole. Auteur de la plus grande encyclopédie médicale islamique'},tag:{ar:'إسلامي',en:'Islamic',fr:'Islamique'}},
+    {emoji:'🧑‍⚕️',name:{ar:'ابن النفيس',en:'Ibn al-Nafis',fr:'Ibn al-Nafis'},era:{ar:'1213 — 1288 م',en:'1213 — 1288 AD',fr:'1213 — 1288 ap. J.-C.'},desc:{ar:'اكتشف الدورة الدموية الرئوية قبل هارفي بثلاثة قرون',en:'Discovered pulmonary circulation three centuries before Harvey',fr:'A découvert la circulation pulmonaire trois siècles avant Harvey'},tag:{ar:'إسلامي',en:'Islamic',fr:'Islamique'}},
+    {emoji:'🏛️',name:{ar:'أبقراط',en:'Hippocrates',fr:'Hippocrate'},era:{ar:'460 — 370 ق.م',en:'460 — 370 BC',fr:'460 — 370 av. J.-C.'},desc:{ar:'أبو الطب. وضع أسس الطب كعلم مستقل عن الدين والسحر',en:'Father of Medicine. Established medicine as independent from religion and magic',fr:'Père de la médecine. A établi la médecine indépendamment de la religion'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+    {emoji:'🏛️',name:{ar:'جالينوس',en:'Galen',fr:'Galien'},era:{ar:'129 — 216 م',en:'129 — 216 AD',fr:'129 — 216 ap. J.-C.'},desc:{ar:'طبيب الإمبراطور الروماني. أسهاماته في علم التشريح ظلت معتمدة لألف سنة',en:'Physician to the Roman Emperor. His contributions in anatomy remained standard for a thousand years',fr:'Médecin de l\'Empereur romain. Ses contributions en anatomie sont restées valides pendant mille ans'},tag:{ar:'يوناني',en:'Greek',fr:'Grec'}},
+    {emoji:'⚕️',name:{ar:'الزهراوي',en:'Al-Zahrawi (Abulcasis)',fr:'Al-Zahrawi (Abulcasis)'},era:{ar:'936 — 1013 م',en:'936 — 1013 AD',fr:'936 — 1013 ap. J.-C.'},desc:{ar:'أبو الجراحة الحديثة. اخترع أدوات جراحية لا تزال تستخدم حتى اليوم',en:'Father of modern surgery. Invented surgical tools still in use today',fr:'Père de la chirurgie moderne. A inventé des instruments chirurgicaux encore utilisés'},tag:{ar:'إسلامي',en:'Islamic',fr:'Islamique'}},
+  ]
+};
+
+const TRANS = {
+  ar:{
+    dir:'rtl',logoText:'الطب التراثي',logoSub:'مكتبة الطب القديم',
+    searchPH:'ابحث في الكتب والأعشاب...',
+    featBadge:'كتاب اليوم',
+    featTitle:'القانون في الطب — ابن سينا',
+    featDesc:'الموسوعة الطبية الكبرى في 5 مجلدات. مرجع أساسي لأكثر من 600 سنة في أوروبا والعالم الإسلامي. يغطي الفلسفة الطبية، الأمراض، الأدوية، والجراحة.',
+    s1:'كتاب طبي',s2:'طبيب تراثي',s3:'وصفة ودواء',
+    hFeatured:'أبرز الكتب',hFeaturedSub:'أهم المراجع في تاريخ الطب القديم',
+    navS1:'الرئيسي',navS2:'الأطباء',navS3:'أخرى',
+    nHome:'الرئيسية',nBooks:'المكتبة',nHerbs:'الأعشاب',nPhys:'الأطباء التراثيون',nAbout:'عن المكتبة',
+    bIslamicTitle:'الطب الإسلامي',bIslamicSub:'كتب الطب في الحضارة الإسلامية',
+    bGreekTitle:'الطب اليوناني',bGreekSub:'الإرث الطبي اليوناني والروماني',
+    bEgyptTitle:'الطب الفرعوني',bEgyptSub:'برديات مصر القديمة',
+    hHerbs:'الأعشاب الطبية',hHerbsSub:'نباتات استخدمها الأطباء القدامى',
+    hPhys:'الأطباء التراثيون',hPhysSub:'عظماء الطب عبر التاريخ',
+    aboutTitle:'عن المكتبة',
+    aboutText:'مكتبة الطب التراثي هي مشروع لحفظ ونشر التراث الطبي الإنساني عبر الحضارات — من الطب الإسلامي إلى اليوناني والفرعوني.',
+    aboutCovers:'ما تغطيه المكتبة',
+    aboutList:['كتب الطب الإسلامي الكلاسيكية','الطب اليوناني والروماني القديم','برديات الطب الفرعوني','موسوعة الأعشاب الطبية','سير الأطباء التراثيين'],
+    searchTitle:'نتائج البحث',searchEmpty:'لم يُعثر على نتائج.',
+  },
+  en:{
+    dir:'ltr',logoText:'Ancient Medicine',logoSub:'Heritage Medical Library',
+    searchPH:'Search books and herbs...',
+    featBadge:'Book of the Day',
+    featTitle:'Canon of Medicine — Avicenna',
+    featDesc:'The great medical encyclopedia in 5 volumes. A standard reference for over 600 years in Europe and the Islamic world. Covers medical philosophy, diseases, medicines, and surgery.',
+    s1:'Medical Books',s2:'Physicians',s3:'Recipes & Remedies',
+    hFeatured:'Featured Books',hFeaturedSub:'Most important references in ancient medicine',
+    navS1:'Main',navS2:'Physicians',navS3:'Other',
+    nHome:'Home',nBooks:'Library',nHerbs:'Herbs',nPhys:'Traditional Physicians',nAbout:'About',
+    bIslamicTitle:'Islamic Medicine',bIslamicSub:'Medical books of Islamic civilization',
+    bGreekTitle:'Greek Medicine',bGreekSub:'Greek and Roman medical heritage',
+    bEgyptTitle:'Egyptian Medicine',bEgyptSub:'Medical papyri of ancient Egypt',
+    hHerbs:'Medicinal Herbs',hHerbsSub:'Plants used by ancient physicians',
+    hPhys:'Traditional Physicians',hPhysSub:'Great physicians through history',
+    aboutTitle:'About the Library',
+    aboutText:'The Ancient Medicine Library is a project to preserve and share humanity\'s medical heritage across civilizations — from Islamic to Greek to Egyptian medicine.',
+    aboutCovers:'Library Coverage',
+    aboutList:['Classical Islamic medical texts','Ancient Greek and Roman medicine','Egyptian medical papyri','Encyclopedia of medicinal herbs','Biographies of traditional physicians'],
+    searchTitle:'Search Results',searchEmpty:'No results found.',
+  },
+  fr:{
+    dir:'ltr',logoText:'Médecine Ancienne',logoSub:'Bibliothèque Médicale Patrimoniale',
+    searchPH:'Rechercher livres et plantes...',
+    featBadge:'Livre du jour',
+    featTitle:'Canon de la médecine — Avicenne',
+    featDesc:"La grande encyclopédie médicale en 5 volumes. Référence incontournable pendant plus de 600 ans en Europe et dans le monde islamique. Couvre la philosophie médicale, les maladies, les médicaments et la chirurgie.",
+    s1:'Livres médicaux',s2:'Médecins',s3:'Recettes & remèdes',
+    hFeatured:'Livres en vedette',hFeaturedSub:"Les ouvrages les plus importants de l'histoire de la médecine ancienne",
+    navS1:'Principal',navS2:'Médecins',navS3:'Autre',
+    nHome:'Accueil',nBooks:'Bibliothèque',nHerbs:'Plantes',nPhys:'Médecins traditionnels',nAbout:'À propos',
+    bIslamicTitle:'Médecine islamique',bIslamicSub:'Livres médicaux de la civilisation islamique',
+    bGreekTitle:'Médecine grecque',bGreekSub:'Héritage médical grec et romain',
+    bEgyptTitle:'Médecine égyptienne',bEgyptSub:"Papyrus médicaux de l'Égypte ancienne",
+    hHerbs:'Plantes médicinales',hHerbsSub:'Plantes utilisées par les médecins anciens',
+    hPhys:'Médecins traditionnels',hPhysSub:"Grands médecins à travers l'histoire",
+    aboutTitle:'À propos de la bibliothèque',
+    aboutText:"La Bibliothèque de Médecine Ancienne est un projet de préservation et de diffusion du patrimoine médical de l'humanité à travers les civilisations.",
+    aboutCovers:'Couverture de la bibliothèque',
+    aboutList:['Textes médicaux islamiques classiques','Médecine grecque et romaine antique','Papyrus médicaux égyptiens','Encyclopédie des plantes médicinales','Biographies des médecins traditionnels'],
+    searchTitle:'Résultats de recherche',searchEmpty:'Aucun résultat trouvé.',
+  }
+};
+
+let lang = 'ar';
+let currentPage = 'home';
+
+function $(id){return document.getElementById(id)}
+
+function makeBookCard(b){
+  return `<div class="book-card">
+    <div class="book-cover ${b.cover}">${b.emoji}</div>
+    <div class="book-title">${b.title[lang]}</div>
+    <div class="book-author">${b.author[lang]}</div>
+    <span class="book-tag">${b.tag[lang]}</span>
+  </div>`;
+}
+
+function renderBooks(){
+  $('home-books-grid').innerHTML = [...DATA.books.islamic.slice(0,4),...DATA.books.greek.slice(0,2)].map(makeBookCard).join('');
+  $('books-islamic').innerHTML = DATA.books.islamic.map(makeBookCard).join('');
+  $('books-greek').innerHTML = DATA.books.greek.map(makeBookCard).join('');
+  $('books-egypt').innerHTML = DATA.books.egypt.map(makeBookCard).join('');
+}
+
+function renderHerbs(){
+  $('herbs-grid').innerHTML = DATA.herbs.map(h=>`
+    <div class="herb-card">
+      <div class="herb-emoji">${h.emoji}</div>
+      <div class="herb-name">${h.name[lang]}</div>
+      <div class="herb-latin">${h.latin}</div>
+      <div class="herb-desc">${h.desc[lang]}</div>
+      <span class="herb-prop">${h.prop[lang]}</span>
+    </div>`).join('');
+}
+
+function renderPhysicians(){
+  $('phys-grid').innerHTML = DATA.physicians.map(p=>`
+    <div class="phys-card">
+      <div class="phys-avatar">${p.emoji}</div>
+      <div class="phys-name">${p.name[lang]}</div>
+      <div class="phys-era">${p.era[lang]}</div>
+      <div class="phys-desc">${p.desc[lang]}</div>
+      <span class="phys-tag">${p.tag[lang]}</span>
+    </div>`).join('');
+}
+
+function renderAbout(){
+  const t = TRANS[lang];
+  $('about-list').innerHTML = t.aboutList.map(i=>`<li>${i}</li>`).join('');
+}
+
+function applyLang(){
+  const t = TRANS[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  $('logo-text').textContent = t.logoText;
+  $('logo-sub').textContent = t.logoSub;
+  $('search-input').placeholder = t.searchPH;
+  $('feat-badge').textContent = t.featBadge;
+  $('feat-title').textContent = t.featTitle;
+  $('feat-desc').textContent = t.featDesc;
+  $('s1').textContent = t.s1; $('s2').textContent = t.s2; $('s3').textContent = t.s3;
+  $('h-featured').textContent = t.hFeatured; $('h-featured-sub').textContent = t.hFeaturedSub;
+  $('nav-s1').textContent = t.navS1; $('nav-s2').textContent = t.navS2; $('nav-s3').textContent = t.navS3;
+  $('n-home').textContent = t.nHome; $('n-books').textContent = t.nBooks;
+  $('n-herbs').textContent = t.nHerbs; $('n-phys').textContent = t.nPhys; $('n-about').textContent = t.nAbout;
+  $('b-islamic-title').textContent = t.bIslamicTitle; $('b-islamic-sub').textContent = t.bIslamicSub;
+  $('b-greek-title').textContent = t.bGreekTitle; $('b-greek-sub').textContent = t.bGreekSub;
+  $('b-egypt-title').textContent = t.bEgyptTitle; $('b-egypt-sub').textContent = t.bEgyptSub;
+  $('h-herbs').textContent = t.hHerbs; $('h-herbs-sub').textContent = t.hHerbsSub;
+  $('h-phys').textContent = t.hPhys; $('h-phys-sub').textContent = t.hPhysSub;
+  $('about-title').textContent = t.aboutTitle; $('about-text').textContent = t.aboutText;
+  $('about-covers').textContent = t.aboutCovers;
+  $('search-title').textContent = t.searchTitle;
+  renderBooks(); renderHerbs(); renderPhysicians(); renderAbout();
+}
+
+function setLang(l){
+  lang = l;
+  ['ar','en','fr'].forEach(x=>$('btn-'+x).classList.remove('active'));
+  $('btn-'+l).classList.add('active');
+  applyLang();
+}
+
+function showPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  $('page-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  currentPage = name;
+  closeSidebar();
+  $('search-input').value = '';
+}
+
+function doSearch(q){
+  q = q.trim().toLowerCase();
+  if(!q){ showPage(currentPage==='search'?'home':currentPage,null); return; }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-search').classList.add('active');
+  const allBooks = [...DATA.books.islamic,...DATA.books.greek,...DATA.books.egypt];
+  const results = allBooks.filter(b=>
+    b.title[lang].toLowerCase().includes(q)||
+    b.author[lang].toLowerCase().includes(q)||
+    b.tag[lang].toLowerCase().includes(q)
+  );
+  if(results.length){
+    $('search-results-grid').innerHTML = results.map(makeBookCard).join('');
+    $('search-empty').style.display='none';
+    $('search-results-grid').style.display='grid';
+  } else {
+    $('search-results-grid').style.display='none';
+    $('search-empty').style.display='block';
+    $('search-empty').textContent = TRANS[lang].searchEmpty;
+  }
+}
+
+function toggleSidebar(){ $('sidebar').classList.toggle('open') }
+function closeSidebar(){ $('sidebar').classList.remove('open') }
+
+applyLang();
+</script>
+</body>
+</html>
